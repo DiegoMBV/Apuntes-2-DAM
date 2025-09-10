@@ -1,0 +1,62 @@
+-- Crear la base de datos
+CREATE DATABASE IF NOT EXISTS papeleria;
+USE papeleria;
+
+-- Crear la tabla de productos
+CREATE TABLE productos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    precio_compra DECIMAL(10, 2) NOT NULL,
+    precio_venta DECIMAL(10, 2) NOT NULL,
+    stock INT DEFAULT 0
+);
+
+-- Crear la tabla de clientes
+CREATE TABLE clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    telefono VARCHAR(15),
+    direccion VARCHAR(255)
+);
+
+-- Crear la tabla de ventas
+CREATE TABLE ventas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    fecha DATE NOT NULL,
+    total DECIMAL(10, 2) DEFAULT 0
+);
+
+-- Crear la tabla para relacionar ventas con clientes
+CREATE TABLE venta_cliente (
+    venta_id INT,
+    cliente_id INT,
+    PRIMARY KEY (venta_id, cliente_id),
+    FOREIGN KEY (venta_id) REFERENCES ventas(id) ON DELETE CASCADE,
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE
+);
+
+-- Insertar datos iniciales en la tabla de productos
+INSERT INTO productos (nombre, precio_compra, precio_venta, stock) VALUES
+('Lápiz', 0.10, 0.50, 100),
+('Bolígrafo', 0.20, 1.00, 200),
+('Carpeta', 1.50, 3.00, 50),
+('Goma de borrar', 0.30, 0.75, 80),
+('Cuaderno', 2.00, 5.00, 30);
+
+-- Insertar datos iniciales en la tabla de clientes
+INSERT INTO clientes (nombre, email, telefono, direccion) VALUES
+('Juan Pérez', 'juan.perez@ejemplo.com', '123456789', 'Calle Falsa 123'),
+('Ana Gómez', 'ana.gomez@ejemplo.com', '987654321', 'Avenida Siempre Viva 456'),
+('Luis Martínez', NULL, NULL, 'Plaza Mayor 789');
+
+-- Insertar datos iniciales en la tabla de ventas
+INSERT INTO ventas (fecha, total) VALUES
+('2025-01-01', 15.50),
+('2025-01-02', 8.25),
+('2025-01-03', 20.00);
+
+-- Insertar relaciones entre ventas y clientes en la tabla venta_cliente
+INSERT INTO venta_cliente (venta_id, cliente_id) VALUES
+(1, 1),
+(2, 2);

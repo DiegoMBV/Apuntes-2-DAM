@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SeriesDeTelevision>
+    <Serie id="1" genero="Drama" estado="En emisión">
+        <Titulo>Breaking Bad</Titulo>
+        <Temporadas>5</Temporadas>
+        <Creador>Vince Gilligan</Creador>
+        <Reparto>
+            <Actor papel="Walter White">Bryan Cranston</Actor>
+            <Actor papel="Jesse Pinkman">Aaron Paul</Actor>
+        </Reparto>
+    </Serie>
+    
+    <Serie id="2" genero="Ciencia Ficción" estado="Finalizada">
+        <Titulo>Stranger Things</Titulo>
+        <Temporadas>4</Temporadas>
+        <Creador>Hermanos Duffer</Creador>
+        <Reparto>
+            <Actor papel="Once">Millie Bobby Brown</Actor>
+            <Actor papel="Mike Wheeler">Finn Wolfhard</Actor>
+        </Reparto>
+    </Serie>
+
+    <Serie id="3" genero="Comedia" estado="En emisión">
+        <Titulo>Brooklyn Nine-Nine</Titulo>
+        <Temporadas>8</Temporadas>
+        <Creador>Michael Schur</Creador>
+        <Reparto>
+            <Actor papel="Jake Peralta">Andy Samberg</Actor>
+            <Actor papel="Amy Santiago">Melissa Fumero</Actor>
+        </Reparto>
+    </Serie>
+
+    <Serie id="4" genero="Drama Histórico" estado="En emisión">
+        <Titulo>The Crown</Titulo>
+        <Temporadas>6</Temporadas>
+        <Creador>Peter Morgan</Creador>
+        <Reparto>
+            <Actor papel="Reina Isabel II">Claire Foy</Actor>
+            <Actor papel="Príncipe Felipe">Matt Smith</Actor>
+        </Reparto>
+    </Serie>
+
+    <Serie id="5" genero="Acción" estado="Finalizada">
+        <Titulo>Game of Thrones</Titulo>
+        <Temporadas>8</Temporadas>
+        <Creador>David Benioff y D.B. Weiss</Creador>
+        <Reparto>
+            <Actor papel="Jon Snow">Kit Harington</Actor>
+            <Actor papel="Daenerys Targaryen">Emilia Clarke</Actor>
+        </Reparto>
+    </Serie>
+
+    <Serie id="6" genero="Thriller" estado="Finalizada">
+        <Titulo>La Casa de Papel</Titulo>
+        <Temporadas>5</Temporadas>
+        <Creador>Álex Pina</Creador>
+        <Reparto>
+            <Actor papel="El Profesor">Álvaro Morte</Actor>
+            <Actor papel="Tokio">Úrsula Corberó</Actor>
+        </Reparto>
+    </Serie>
+</SeriesDeTelevision>

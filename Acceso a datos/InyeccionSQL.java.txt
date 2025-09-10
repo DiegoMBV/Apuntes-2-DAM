@@ -1,0 +1,49 @@
+package org.example;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+
+public class InyeccionSQL {
+    public static void main(String[] args) {
+        // Supon que pedimos una entrada por consola pidiendo un id
+
+        // Tu esperas recibir esto
+        //String nombreUsuario = "Juan Pérez";
+
+       // Pero podrías recibir esto
+        String nombreUsuario = "FAKE' OR '1'='1"; // Esta es la inyección
+        // O esto
+        // String nombreUsuario = "' FAKE'; INSERT INTO clientes (nombre, email, telefono, direccion) VALUES ('usuario_inyectado', 'fake@example.com', '000000000', 'Calle Falsa 123'); --";
+        // Por suerte ya se incorpora defensa contra este tipo de inyección
+
+        // Y montas tu consulta SQL
+        String sql = "SELECT * FROM clientes WHERE nombre = '" + nombreUsuario + "'";
+
+        try (Connection conn = DriverManager.getConnection(
+                "jdbc:mysql://localhost:3306/papeleria", "alumno", "1234");
+             Statement stmt = conn.createStatement()) {
+
+            // Ejecutar la consulta SQL concatenada (INSEGURA)
+            boolean isResultSet = stmt.execute(sql);
+
+            if (isResultSet) {
+                try (ResultSet rs = stmt.getResultSet()) {
+                    while (rs.next()) {
+                        System.out.println("ID: " + rs.getInt("id"));
+                        System.out.println("Nombre: " + rs.getString("nombre"));
+                        System.out.println("Email: " + rs.getString("email"));
+                        System.out.println("--------------------");
+                    }
+                }
+            } else {
+                System.out.println("¡Se ejecutó una consulta de modificación!");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}

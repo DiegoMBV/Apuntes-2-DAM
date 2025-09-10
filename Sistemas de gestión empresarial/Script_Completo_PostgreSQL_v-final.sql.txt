@@ -1,0 +1,764 @@
+--ELIMINAR TABLAS--
+
+DROP TABLE IF EXISTS USUARIO;
+DROP TABLE IF EXISTS LIBROS;
+DROP TABLE IF EXISTS VISITANTES;
+DROP TABLE IF EXISTS ASISTENCIA;
+--CREAMOS TABLAS--
+
+CREATE TABLE USUARIO(
+NOMBRE VARCHAR(30),
+APELLIDO VARCHAR(30),
+PRIMARY KEY (NOMBRE)
+);
+
+CREATE TABLE IF NOT EXISTS LIBROS(
+	TITULO VARCHAR(30),
+	AUTOR VARCHAR(30),
+	EDITORIAL VARCHAR(30),
+	PRECIO FLOAT,
+	CANTIDAD INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS LIBROS(
+	TITULO VARCHAR(30) NOT NULL,
+	AUTOR VARCHAR(30) NOT NULL,
+	EDITORIAL VARCHAR(30) NULL,
+	PRECIO FLOAT,
+	CANTIDAD INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS LIBROS(
+	CODIGO SERIAL,
+	TITULO VARCHAR(30) NOT NULL,
+	AUTOR VARCHAR(30) NOT NULL,
+	EDITORIAL VARCHAR(30) NULL,
+	PRIMARY KEY(CODIGO)
+);
+
+CREATE TABLE IF NOT EXISTS LIBROS(
+	CODIGO SERIAL,
+	TITULO VARCHAR(30) NOT NULL,
+	AUTOR VARCHAR(30) DEFAULT 'DESCONOCIDO'
+	EDITORIAL VARCHAR(30),
+	PRECIO DECIMAL(10,2),
+	CANTIDAD SMALLINT DEFAULT 0
+	PRIMARY KEY(CODIGO)
+);
+
+
+CREATE TABLE IF NOT EXISTS VISITANTES(
+	NOMBRE VARCHAR(30),
+	EDAD INTEGER,
+	SEXO CHAR(1),
+	DOMICILIO VARCHAR(30),
+	CIUDAD VARCHAR(20),
+	TLF VARCHAR(11)
+);
+
+CREATE TABLE IF NOT EXISTS ASISTENCIA(
+	DNI CHAR(8),
+	FECHA_HORA TIMESTAMP,
+	PRIMARY KEY(DNI)
+);
+
+CREATE TABLE IF NOT EXISTS ASISTENCIA(
+	DNI CHAR(8),
+	FECHA DATE,
+	HORA TIME,
+	PRIMARY KEY(DNI)
+)
+
+SELECT TABLE_NAME,COLUMN_NAME,UDT_NAME,CHARACTER_MAXIMUM_LENGTH
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME='USUARIO'
+
+
+--INSERTAR DATOS--
+
+--USUARIO
+
+INSERT INTO USUARIO(NOMBRE,APELLIDO) 
+	VALUES ('ANTONO','PÉREZ');
+INSERT INTO USUARIO(NOMBRE,APELLIDO) 
+	VALUES ('JUAN','sANCHEZ');
+INSERT INTO USUARIO(NOMBRE,APELLIDO) 
+	VALUES ('PAULA','ABELLÁN');
+INSERT INTO USUARIO(NOMBRE,APELLIDO) 
+	VALUES ('JOSE','SALAZAR');
+
+
+
+--LIBROS
+
+INSERT INTO LIBROS VALUES ('DUNE', 'JUAN PEREZ', 'PLANETA',34.89,300);
+INSERT INTO LIBROS VALUES ('ALAS DE SANGRE', 'REBECCA YARROS', 'GIGAMES',35.89,200);
+INSERT INTO LIBROS VALUES ('ESDLA', 'JRRT', 'EMECE',49.60,1000);
+
+INSERT INTO LIBROS(TITULO, AUTOR, EDITORIAL)
+	VALUES ('EL ALPHET', 'BORGES', 'PLANETA');
+INSERT INTO LIBROS(TITULO, AUTOR, EDITORIAL)
+	VALUES ('EL ', 'BOR', 'PLA');
+INSERT INTO LIBROS(TITULO, AUTOR, EDITORIAL)
+	VALUES ('ALPHET', 'GES', 'PNETA');
+
+--VISITANTES
+
+INSERT INTO VISITANTES VALUES ('JUAN JUAREZ', 32,'M','PLAZA MAYOR', 'MURCIA','655443');
+INSERT INTO VISITANTES VALUES ('PACO PACHECO', 44,'M','PLAZA MENOR', 'LA MANGA',456789);
+
+--ASISTENCIA
+
+INSERT INTO ASISTENCIA VALUES ('11111111','2008/12/31 13:30:00')
+
+--POR DEFECTO
+ INSERT INTO LIBROS DEFAULT VALUES;
+
+
+-------------------------------------------------------------
+---------------------CONSULTAS------------------------------
+------------------------------------------------------------
+
+SELECT * FROM USUARIO;
+
+SELECT * FROM LIBROS;
+
+SELECT TITULO, EDITORIAL, CANTIDAD
+FROM LIBROS;
+
+SELECT * FROM USUARIO
+WHERE APELLIDO = 'ABELLÁN';
+
+SELECT * FROM LIBROS
+WHERE CANTIDAD > 300
+
+DELETE FROM USUARIO
+WHERE APELLIDO = 'ABELLÁN';
+
+UPDATE USUARIO SET APELLIDO= 'AURELIO'
+WHERE NOMBRE = 'ANTONIO'
+
+
+--COMENTARIO
+/*
+DFSDFSG
+SDGSDGSD
+SDSDG*/
+
+SELECT * FROM VISITANTES;
+
+SELECT * FROM LIBROS;
+
+INSERT INTO LIBROS VALUES (2,'EL', 'BORGES','EMECE',25.6666,260);
+
+SELECT * FROM ASISTENCIA;
+
+SELECT TITULO, AUTOR ,(PRECIO*CANTIDAD) AS TOTAL
+FROM LIBROS;
+SELECT * FROM LIBROS;
+
+SELECT TITULO ||'-'||AUTOR||'-'||EDITORIAL
+FROM LIBROS;
+
+--FUNCIOES MATEMÁTICAS
+create table libros(
+  codigo serial,
+  titulo varchar(40) not null,
+  autor varchar(20) default 'Desconocido',
+  editorial varchar(20),
+  precio decimal(9,2),
+  primary key (codigo)
+ );
+
+ DROP TABLE LIBROS;
+ 
+ insert into libros (titulo,autor,editorial,precio)
+  values('El aleph','Borges','Emece',25.33);
+ insert into libros (titulo,autor,editorial,precio)
+  values('Java en 10 minutos','Mario Molina','Siglo XXI',50.65);
+ insert into libros (titulo,autor,editorial,precio)
+  values('Alicia en el pais de las maravillas','Lewis Carroll','Emece',19.95);
+
+--Funciones matemáticas
+
+SELECT * FROM LIBROS;
+
+SELECT TITULO, EDITORIAL, FLOOR(PRECIO), CEILING(PRECIO)
+FROM LIBROS;
+
+create table libros(
+  titulo varchar(40) not null,
+  autor varchar(20) default 'Desconocido',
+  editorial varchar(20),
+  edicion timestamp,
+  precio decimal(6,2)
+ );
+
+--Funciones para el uso de fechas y horas
+
+insert into libros 
+  values('El aleph','Borges','Emece','1980/10/10',25.33);
+ insert into libros 
+  values('Java en 10 minutos','Mario Molina','Siglo XXI','2000/05/05',50.65);
+ insert into libros 
+  values('Alicia en el pais de las maravillas','Lewis Carroll','Emece','2000/08/09',19.95);
+ insert into libros 
+  values('Aprenda PHP','Mario Molina','Siglo XXI','2000/02/04',45);
+
+SELECT * FROM LIBROS;
+
+select titulo, extract(year from edicion) from libros;
+
+
+select titulo, extract(quarter from edicion) from libros;
+
+select titulo from libros
+  where extract(day from edicion)=9;
+
+--Ordenar registros (order by)
+
+  SELECT * FROM LIBROS
+  ORDER BY AUTOR DESC;
+
+--Operadores lógicos (and - or - not)
+  
+SELECT * FROM LIBROS
+WHERE EDITORIAL = 'EMECE'
+OR AUTOR = 'BORGES'
+
+--Otros operadores relacionales (between)
+
+SELECT * FROM LIBROS
+WHERE EDICION BETWEEN '1980-10-10 00:00:00' AND '2000-02-04 00:00:00';
+
+--	Otros operadores relacionales (in)
+
+SELECT * FROM LIBROS
+WHERE AUTOR  IN ('BORGES');
+
+create table libros(
+  codigo serial,
+  titulo varchar(40) not null,
+  autor varchar(20),
+  editorial varchar(20),
+  precio decimal(6,2),
+  primary key(codigo)
+ );
+
+ insert into libros(titulo,autor,editorial,precio)
+  values('El aleph','Borges','Emece',15.90);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Cervantes y el quijote','Borges','Paidos',null);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Alicia en el pais de las maravillas','Lewis Carroll',null,19.90);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Matematica estas ahi','Paenza','Siglo XXI',15);
+ insert into libros (titulo,precio)
+  values('Antología poética',32);
+ insert into libros (titulo,autor,precio)
+  values('Martin Fierro','Jose Hernandez',40);
+ insert into libros (titulo,autor,precio)
+  values('Aprenda PHP','Mario Molina',56.50);
+
+
+select * from libros
+  where autor in('Borges','Paenza');
+
+  select * from libros
+  where autor not in ('Borges','Paenza');
+
+--Búsqueda de patrones (like - not like)
+drop table libros;
+create table libros(
+  codigo serial,
+  titulo varchar(40) not null,
+  autor varchar(20) default 'Desconocido',
+  editorial varchar(20),
+  precio decimal(6,2),
+  primary key(codigo)
+ );
+
+insert into libros(titulo,autor,editorial,precio)
+  values('El aleph','Borges','Emece',15.90);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Antología poética','J. L. Borges','Planeta',null);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Alicia en el pais de las maravillas','Lewis Carroll',null,19.90);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Matematica estas ahi','Paenza','Siglo XXI',15);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Martin Fierro','Jose Hernandez',default,40);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Aprenda PHP','Mario Molina','Nuevo siglo',56.50);
+
+
+
+select * from libros
+  where autor like '%Borges%';
+
+
+
+ select * from libros
+  where titulo like 'M%';
+
+select * from libros
+  where titulo not like 'M%';
+
+select * from libros
+  where autor like '%Carrol_';
+
+select titulo,precio from libros
+  where cast(precio as varchar) like '1_.%';
+
+
+
+--Contar registros (count)
+drop table libros;
+
+create table libros(
+  codigo serial,
+  titulo varchar(40) not null,
+  autor varchar(20) default 'Desconocido',
+  editorial varchar(20),
+  precio decimal(6,2),
+  primary key(codigo)
+ );
+
+insert into libros(titulo,autor,editorial,precio)
+  values('El aleph','Borges','Emece',15.90);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Antología poética','J. L. Borges','Planeta',null);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Alicia en el pais de las maravillas','Lewis Carroll',null,19.90);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Matematica estas ahi','Paenza','Siglo XXI',15);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Martin Fierro','Jose Hernandez',default,40);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Aprenda PHP','Mario Molina','Nuevo siglo',null);
+ insert into libros(titulo,autor,editorial,precio)
+  values('Uno','Richard Bach','Planeta',20);
+
+select count(*) as libros
+  from libros;
+
+select count(*)
+  from libros
+  where editorial='Planeta';
+
+select count(precio)
+  from libros;
+
+--Funciones de agrupamiento (count - sum - min - max - avg)
+drop table libros;
+create table libros(
+  codigo serial,
+  titulo varchar(40) not null,
+  autor varchar(30) default 'Desconocido',
+  editorial varchar(15),
+  precio decimal(5,2),
+  cantidad smallint,
+  primary key(codigo)
+ );
+
+insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('El aleph','Borges','Planeta',15,null);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Martin Fierro','Jose Hernandez','Emece',22.20,200);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Antologia poetica','J.L. Borges','Planeta',null,150);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Aprenda PHP','Mario Molina','Emece',18.20,null);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Cervantes y el quijote','Bioy Casares- J.L. Borges','Paidos',null,100);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Manual de PHP', 'J.C. Paez', 'Siglo XXI',31.80,120);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Harry Potter y la piedra filosofal','J.K. Rowling',default,45.00,90);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Harry Potter y la camara secreta','J.K. Rowling','Emece',46.00,100);
+ insert into libros (titulo,autor,cantidad)
+  values('Alicia en el pais de las maravillas','Lewis Carroll',220);
+ insert into libros (titulo,autor,cantidad)
+  values('PHP de la A a la Z',default,0);
+
+select sum(cantidad)
+  from libros;
+
+select sum(cantidad)
+  from libros
+  where editorial='Emece';
+
+select max(precio)
+  from libros;
+
+select min(precio)
+  from libros
+  where autor like '%Rowling%';
+
+select ROUND (avg(precio),2)
+  from libros
+  where titulo like '%PHP%';
+
+--Agrupar registros (group by)
+drop table libros;
+create table libros(
+  codigo serial,
+  titulo varchar(40),
+  autor varchar(30),
+  editorial varchar(15),
+  precio decimal(5,2),
+  cantidad smallint,
+  primary key(codigo)
+ );
+
+insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('El aleph','Borges','Planeta',15,null);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Martin Fierro','Jose Hernandez','Emece',22.20,200);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Antologia poetica','J.L. Borges','Planeta',null,150);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Aprenda PHP','Mario Molina','Emece',18.20,null);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Cervantes y el quijote','Bioy Casares- J.L. Borges','Paidos',null,100);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Manual de PHP', 'J.C. Paez', 'Siglo XXI',31.80,120);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Harry Potter y la piedra filosofal','J.K. Rowling','Emece',45.00,90);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Harry Potter y la camara secreta','J.K. Rowling','Emece',null,100);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Alicia en el pais de las maravillas','Lewis Carroll','Paidos',22.50,200);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('PHP de la A a la Z',null,null,null,0);
+
+select editorial, count(*)
+  from libros
+  group by editorial;
+
+select editorial, count(precio)
+  from libros
+  group by editorial;
+
+select editorial, sum(precio)
+  from libros
+  group by editorial;
+
+select editorial,
+  max(precio) as mayor,
+  min(precio) as menor
+  from libros
+  group by editorial;
+
+select editorial, ROUND(avg(precio),2)
+  from libros
+  group by editorial;
+
+select editorial, count(*)
+  from libros
+  where precio<30
+  group by editorial;
+
+
+--Seleccionar grupos (having)
+drop table libros;
+create table libros(
+  codigo serial,
+  titulo varchar(40),
+  autor varchar(30),
+  editorial varchar(15),
+  precio decimal(5,2),
+  cantidad smallint,
+  primary key(codigo)
+ );
+
+insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('El aleph','Borges','Planeta',35,null);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Martin Fierro','Jose Hernandez','Emece',22.20,200);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Martin Fierro','Jose Hernandez','Planeta',40,200);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Antologia poetica','J.L. Borges','Planeta',null,150);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Aprenda PHP','Mario Molina','Emece',18,null);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Manual de PHP', 'J.C. Paez', 'Siglo XXI',56,120);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Cervantes y el quijote','Bioy Casares- J.L. Borges','Paidos',null,100);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Harry Potter y la piedra filosofal','J.K. Rowling',default,45.00,90);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Harry Potter y la camara secreta','J.K. Rowling','Emece',null,100);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Alicia en el pais de las maravillas','Lewis Carroll','Paidos',42,80);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('PHP de la A a la Z',null,null,110,0);
+ insert into libros(titulo,autor,editorial,precio,cantidad)
+  values('Uno','Richard Bach','Planeta',25,null);
+
+select editorial, count(*) from libros
+  group by editorial
+  having count(*)>1;
+
+select editorial, avg(precio) from libros
+  group by editorial
+  having avg(precio)>25;
+
+select editorial, count(*) from libros
+  where precio is not null
+  group by editorial
+  having editorial!='Planeta';
+
+select editorial, avg(precio) from libros
+  group by editorial
+  having count(*) > 2;
+
+------------------Trabajar con varias tablas--------------------------
+
+--Combinación interna (inner join)
+drop table libros;
+create table libros(
+  codigo serial,
+  titulo varchar(40),
+  autor varchar(30) default 'Desconocido',
+  codigoeditorial smallint not null,
+  precio decimal(5,2),
+  primary key(codigo)
+ );
+ create table editoriales(
+  codigo serial,
+  nombre varchar(20),
+  primary key (codigo)
+);
+
+insert into editoriales(nombre) values('Planeta');
+ insert into editoriales(nombre) values('Emece');
+ insert into editoriales(nombre) values('Siglo XXI');
+
+ insert into libros(titulo,autor,codigoeditorial,precio) 
+values('El aleph','Borges',2,20);
+ insert into libros(titulo,autor,codigoeditorial,precio) 
+values('Martin Fierro','Jose Hernandez',1,30);
+ insert into libros(titulo,autor,codigoeditorial,precio) 
+values('Aprenda PHP','Mario Molina',3,50);
+ insert into libros(titulo,autor,codigoeditorial,precio) 
+values('Java en 10 minutos',default,3,45);
+
+select* from libros;
+select * from editoriales;
+
+select titulo, autor, nombre
+  from libros
+  join editoriales
+  on codigoeditorial=editoriales.codigo;
+
+select l.codigo,titulo,autor,nombre,precio
+  from libros as l
+  join editoriales as e
+  on codigoeditorial=e.codigo;
+
+select l.codigo,titulo,autor,nombre,precio
+  from libros as l
+  join editoriales as e
+  on codigoeditorial=e.codigo
+  where e.nombre='Siglo XXI';
+
+
+select titulo,autor,nombre
+  from libros as l
+  join editoriales as e
+  on codigoeditorial=e.codigo
+  order by titulo;
+
+--Combinación externa izquierda (left join)
+
+select titulo,nombre
+  from editoriales as e
+  left join libros as l
+  on codigoeditorial = e.codigo;
+
+select titulo,nombre
+  from libros as l
+  left join editoriales as e
+  on codigoeditorial = e.codigo;
+
+
+select titulo,nombre
+  from editoriales as e
+  left join libros as l
+  on e.codigo=codigoeditorial
+  where codigoeditorial is not null;
+
+select titulo,nombre
+  from editoriales as e
+  left join libros as l
+  on e.codigo=codigoeditorial
+  where codigoeditorial is null;
+
+--Combinación externa derecha (right join)
+
+select titulo,nombre
+  from libros as l
+  right join editoriales as e
+  on codigoeditorial = e.codigo;
+
+select titulo,nombre
+  from libros as l
+  right join editoriales as e
+  on e.codigo=codigoeditorial
+  where codigoeditorial is not null;
+
+select titulo,nombre
+  from libros as l
+  right join editoriales as e
+  on e.codigo=codigoeditorial
+  where codigoeditorial is null;
+
+--Combinación externa completa (full join)
+
+select titulo,nombre
+  from editoriales as e
+  full join libros as l
+  on codigoeditorial = e.codigo;
+
+--	Unión
+
+create table profesores(
+  documento varchar(8) not null,
+  nombre varchar (30),
+  domicilio varchar(30),
+  primary key(documento)
+ );
+ create table alumnos(
+  documento varchar(8) not null,
+  nombre varchar (30),
+  domicilio varchar(30),
+  primary key(documento)
+ );
+
+ insert into alumnos values('30000000','Juan Perez','Colon 123');
+ insert into alumnos values('30111111','Marta Morales','Caseros 222');
+ insert into alumnos values('30222222','Laura Torres','San Martin 987');
+ insert into alumnos values('30333333','Mariano Juarez','Avellaneda 34');
+ insert into alumnos values('23333333','Federico Lopez','Colon 987');
+ insert into profesores values('22222222','Susana Molina','Sucre 345');
+ insert into profesores values('23333333','Federico Lopez','Colon 987');
+
+
+
+select nombre, domicilio from alumnos
+  union all
+  select nombre, domicilio from profesores;
+
+  
+ select nombre, domicilio from alumnos
+  union
+  select nombre, domicilio from profesores;
+
+
+--Vistas
+
+create table secciones(
+  codigo serial,
+  nombre varchar(20),
+  sueldo decimal(5,2),
+  primary key (codigo)
+ );
+
+ create table empleados(
+  legajo serial,
+  documento char(8),
+  sexo char(1),
+  apellido varchar(20),
+  nombre varchar(20),
+  domicilio varchar(30),
+  seccion smallint not null,
+  cantidadhijos smallint,
+  estadocivil char(10),
+  fechaingreso date,
+   primary key (legajo)
+ );
+
+insert into secciones(nombre,sueldo) values('Administracion',300);
+ insert into secciones(nombre,sueldo) values('Contaduría',400);
+ insert into secciones(nombre,sueldo) values('Sistemas',500);
+
+ insert into empleados
+(documento,sexo,apellido,nombre,domicilio,seccion,cantidadhijos,estadocivil,fechaingreso)
+ values('22222222','f','Lopez','Ana','Colon 123',1,2,'casado','1990-10-10');
+ insert into empleados
+(documento,sexo,apellido,nombre,domicilio,seccion,cantidadhijos,estadocivil,fechaingreso)
+ values('23333333','m','Lopez','Luis','Sucre 235',1,0,'soltero','1990-02-10');
+ insert into empleados
+(documento,sexo,apellido,nombre,domicilio,seccion,cantidadhijos,estadocivil,fechaingreso) 
+values('24444444','m','Garcia','Marcos','Sarmiento 1234',2,3,'divorciado','1998-07-12');
+ insert into empleados
+(documento,sexo,apellido,nombre,domicilio,seccion,cantidadhijos,estadocivil,fechaingreso) 
+values('25555555','m','Gomez','Pablo','Bulnes 321',3,2,'casado','1998-10-09');
+ insert into empleados
+(documento,sexo,apellido,nombre,domicilio,seccion,cantidadhijos,estadocivil,fechaingreso) 
+values('26666666','f','Perez','Laura','Peru 1254',3,3,'casado','2000-05-09');
+
+create view vista_empleados as
+  select (apellido||' '||e.nombre) as nombre,sexo,
+   s.nombre as seccion, cantidadhijos
+   from empleados as e
+   join secciones as s
+   on codigo=seccion;
+
+ select *from vista_empleados;
+
+select seccion,count(*) as cantidad
+  from vista_empleados
+  group by seccion;
+
+create view vista_empleados_ingreso (fecha,cantidad)
+  as
+  select extract(year from fechaingreso),count(*)
+   from empleados
+   group by extract(year from fechaingreso);
+
+select *from vista_empleados_ingreso;
+
+-----------------------Funciones-----------------------------
+
+create or replace function sumar(integer,integer) returns integer 
+ AS 
+   'select $1+$2;'
+ language sql;
+
+select sumar(3,4);
+
+drop table if exists usuarios;
+
+create table usuarios (
+   nombre varchar(30),
+   clave varchar(10)
+ );
+
+insert into usuarios (nombre, clave) values ('Marcelo','Boca');
+ insert into usuarios (nombre, clave) values ('JuanPerez','Juancito');
+ insert into usuarios (nombre, clave) values ('Susana','River');
+ insert into usuarios (nombre, clave) values ('Luis','River');
+
+select * from usuarios;
+create or replace function retornarclave(varchar) returns varchar
+ as
+   'select clave from usuarios where nombre=$1;'
+ language sql;
+
+ select retornarclave('Susana');
+hjk
+ 
+
+
+
+
+
+
+
+
+
+
